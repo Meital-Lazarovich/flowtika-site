@@ -1,8 +1,8 @@
 // Flowtika: the hero's 100-leads scan, and the lead form (validation, sending to the bot server, sent and error states). Replies go out by email.
 
-// Switches for parts of the site. The WhatsApp button is off until the WhatsApp line is ready
-// (Omry, 2026-11-23); set whatsapp to true to bring it back. That is the only change needed.
-var FEATURES = { whatsapp: false };
+// Switches for parts of the site. The WhatsApp button was off from 2026-11-23 and turned back on
+// 2026-11-29, now that the WhatsApp line is connected. Set whatsapp to false to hide it again.
+var FEATURES = { whatsapp: true };
 
 // Israeli phone numbers: mobile 05X, 07X lines and landlines, with 0 or +972 / 972 in front.
 function isIsraeliPhone(v) {

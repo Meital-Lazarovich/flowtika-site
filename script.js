@@ -421,3 +421,19 @@ function isIsraeliPhone(v) {
     if (history.pushState) history.pushState(null, '', '#' + id);
   });
 })();
+
+// Case cards: a click anywhere on the card opens/closes "how we did it".
+// Only the client's name is a link, to the company's site.
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('.case');
+    if (!card || e.target.closest('a')) return;
+    var more = card.querySelector('.case-more');
+    if (!more) return;
+    var sel = window.getSelection && String(window.getSelection());
+    if (sel && card.contains(window.getSelection().anchorNode)) return; // user is selecting text
+    e.preventDefault(); // stops the summary's own toggle so it only flips once
+    more.open = !more.open;
+  });
+})();

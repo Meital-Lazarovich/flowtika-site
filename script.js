@@ -437,3 +437,26 @@ function isIsraeliPhone(v) {
     more.open = !more.open;
   });
 })();
+
+// Carousel cards: give every card the height of the tallest closed one,
+// so the row lines up; a card that's opened still grows on its own.
+(function () {
+  'use strict';
+  var track = document.querySelector('.car-track');
+  if (!track) return;
+  function even() {
+    track.style.removeProperty('--case-h');
+    var h = 0;
+    track.querySelectorAll('.case').forEach(function (c) {
+      var more = c.querySelector('.case-more');
+      if (more && more.open) return;
+      h = Math.max(h, c.offsetHeight);
+    });
+    if (h) track.style.setProperty('--case-h', h + 'px');
+  }
+  even();
+  window.addEventListener('load', even);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(even, 150); });
+})();

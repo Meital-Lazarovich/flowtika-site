@@ -396,3 +396,5 @@ section[id], .sec[id] { scroll-margin-top: 24px; }
 .case:has(.case-more) { cursor: pointer; }
 .case .case-link { color: var(--teal-deep); text-decoration: none; cursor: pointer; }
 .case .case-link:hover, .case .case-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* all carousel cards share the tallest closed card's height; an opened card grows on its own (Omry 30 Nov) */
+.car-track .case { min-height: var(--case-h, auto); }

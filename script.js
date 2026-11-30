@@ -187,11 +187,15 @@ function isIsraeliPhone(v) {
   var LEAD_URL = 'https://76-13-131-217.sslip.io/website/lead';
   var form = document.getElementById('waForm');
   var log = document.getElementById('waLog');
-  var nameIn = document.getElementById('wa-name');
-  var phoneIn = document.getElementById('wa-phone');
+  var input = document.getElementById('wa-in');
+  var inLabel = document.getElementById('waInLabel');
   var send = document.getElementById('waSend');
   var closeBtn = document.getElementById('waClose');
-  var sent = false;
+  // One line at a time, like a real chat: name, then phone, then done.
+  var step = 'name', name = '', sent = false, busy = false, fixes = 0;
+  // After the third "I got my details wrong", ask for an email instead and end there.
+  var MAX_FIXES = 3;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var TICKS = '<svg class="ticks" viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 1 7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -215,12 +219,38 @@ function isIsraeliPhone(v) {
     return p;
   }
 
-  // Israeli numbers: mobile 05X-XXXXXXX, landline 0X-XXXXXXX, 07X lines, with 0 or +972 / 972 in front.
+  // The bot "types" for a moment before it answers.
+  function reply(text, then) {
+    busy = true;
+    var dots = document.createElement('p');
+    dots.className = 'wa-msg in wa-typing';
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(dots);
+    log.scrollTop = log.scrollHeight;
+    setTimeout(function () {
+      dots.remove();
+      bubble('in', text);
+      busy = false;
+      if (then) then();
+    }, 650);
+  }
+
   var validPhone = isIsraeliPhone;
 
-  function mark(input, ok) {
-    input.classList.toggle('invalid', !ok);
-    if (ok) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid', 'true');
+  function askFor(which) {
+    step = which;
+    input.value = '';
+    if (which === 'email') {
+      input.type = 'email'; input.inputMode = 'email'; input.dir = 'ltr'; input.autocomplete = 'email';
+      input.placeholder = 'name@company.co.il'; inLabel.textContent = 'מה המייל שלך?';
+    } else if (which === 'phone') {
+      input.type = 'tel'; input.inputMode = 'tel'; input.dir = 'ltr'; input.autocomplete = 'tel';
+      input.placeholder = 'למשל 050-1234567'; inLabel.textContent = 'מה הטלפון שלך?';
+    } else {
+      input.type = 'text'; input.inputMode = 'text'; input.dir = 'auto'; input.autocomplete = 'name';
+      input.placeholder = 'הקלידו הודעה'; inLabel.textContent = 'איך קוראים לך?';
+    }
+    input.focus();
   }
 
   function focusables() {
@@ -233,7 +263,8 @@ function isIsraeliPhone(v) {
   function open() {
     chat.hidden = false;
     fab.setAttribute('aria-expanded', 'true');
-    (sent ? closeBtn : nameIn).focus();
+    var rb = log.querySelector('.wa-quick:not([disabled])');
+    (sent && rb ? rb : input).focus();
   }
   function close() {
     chat.hidden = true;
@@ -247,7 +278,6 @@ function isIsraeliPhone(v) {
   chat.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key !== 'Tab') return;
-    // Keep the keyboard inside the chat while it's open.
     var els = focusables();
     if (!els.length) return;
     var first = els[0], last = els[els.length - 1];
@@ -263,55 +293,131 @@ function isIsraeliPhone(v) {
     }, { threshold: 0.15 }).observe(contact);
   }
 
-  [nameIn, phoneIn].forEach(function (inp) {
-    inp.addEventListener('input', function () { if (inp.classList.contains('invalid')) mark(inp, inp === nameIn ? inp.value.trim().length >= 2 : validPhone(inp.value)); });
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (sent) return;
-    var name = nameIn.value.trim();
-    var phone = phoneIn.value.trim();
-    var okName = name.length >= 2, okPhone = validPhone(phone);
-    mark(nameIn, okName); mark(phoneIn, okPhone);
-    if (!okName || !okPhone) {
-      bubble('err', !okName ? 'נא לכתוב שם.' : 'נא לכתוב מספר טלפון ישראלי תקין, למשל ' + LTR('050\u20111234567') + '.');
-      (!okName ? nameIn : phoneIn).focus();
-      return;
-    }
-
-    // Numbers are isolated left-to-right so they read correctly inside the Hebrew bubble.
-    var out = bubble('out', name + '\n' + LTR(phone), true);
-    send.disabled = true;
-
+  function submitLead(phone, email) {
     var body = new URLSearchParams();
     body.append('name', name);
-    body.append('phone', phone);
+    if (phone) body.append('phone', phone);
+    if (email) body.append('email', email);
     body.append('source', 'whatsapp');
     var score = document.getElementById('book-meter');
     if (score && score.value) body.append('leak_score', score.value);
     body.append('botcheck', form.elements.botcheck.checked ? 'on' : '');
+    send.disabled = true;
 
     function failed(text) {
-      // What they typed stays in the fields, so they can just press send again.
-      out.remove();
       send.disabled = false;
       bubble('err', text || 'ההודעה לא נשלחה. אפשר לנסות שוב, או לכתוב לנו ל־office@flowtika.com');
+      askFor(email ? 'email' : 'phone');
     }
 
-    fetch(LEAD_URL, { method: 'POST', body: body })
+    // Outside flowtika.com (a preview of the design) nothing is sent: the chat just plays through.
+    var go = /(^|\.)flowtika\.com$/.test(location.hostname) ? fetch(LEAD_URL, { method: 'POST', body: body }) : Promise.resolve({ ok: true });
+    go
       .then(function (r) {
         if (r.ok) {
           sent = true;
-          form.hidden = true;
-          var first = name.split(/\s+/)[0];
-          setTimeout(function () { bubble('in', 'מעולה ' + first + ' 🙌 אנחנו כבר מתכוננים לשיחה איתכם. נחזור אליכם בוואטסאפ עם כמה שאלות קצרות על הפניות שלכם.'); closeBtn.focus(); }, 500);
+          send.disabled = false;
+          lock(true);
+          if (email) { input.placeholder = 'נחזור אליך במייל'; reply('תודה! קיבלנו, נחזור אליך במייל 📩'); return; }
+          reply('מעולה, נמשיך בוואטסאפ. מחכים לך כבר שם 💬', function () { quick('אוי, נראה שטעיתי בפרטים', restart); });
           return;
         }
-        if (r.status === 400) return failed('חסר שם או טלפון. השלימו ונסו שוב, או כתבו לנו ל־office@flowtika.com');
         if (r.status === 429) return failed('היו יותר מדי ניסיונות. נסו שוב בעוד כמה דקות, או כתבו לנו ל־office@flowtika.com');
         failed();
       })
       .catch(function () { failed(); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sent || busy) return;
+    var v = input.value.trim();
+    if (!v) { input.focus(); return; }
+
+    if (step === 'name') {
+      bubble('out', v, true);
+      input.value = '';
+      if (v.length < 2) { reply('רק השם, בבקשה 🙂 איך קוראים לך?', function () { askFor('name'); }); return; }
+      name = v;
+      reply('ומה הטלפון שלך?', function () { askFor('phone'); });
+      return;
+    }
+
+    if (step === 'email') {
+      bubble('out', LTR(v), true);
+      input.value = '';
+      if (!EMAIL_RE.test(v)) { reply('נראה שהכתובת לא תקינה 🤔 אפשר לכתוב שוב? למשל ' + LTR('name@company.co.il'), function () { askFor('email'); }); return; }
+      submitLead(null, v);
+      return;
+    }
+
+    // Numbers are isolated left-to-right so they read correctly inside the Hebrew bubble.
+    bubble('out', LTR(v), true);
+    input.value = '';
+    if (!validPhone(v)) {
+      reply('נראה שהמספר לא תקין 🤔 אפשר לכתוב מספר נייד ישראלי? למשל ' + LTR('050\u20111234567'), function () { askFor('phone'); });
+      return;
+    }
+    submitLead(v);
+  });
+
+  // After a good number: the typing line stays but greys out, and a WhatsApp-style reply button
+  // under the last message lets them start over.
+  function lock(on) {
+    form.classList.toggle('is-locked', on);
+    input.disabled = on; send.disabled = on;
+    input.placeholder = on ? 'נמשיך בוואטסאפ' : 'הקלידו הודעה';
+  }
+  function quick(label, onPick) {
+    var last = log.lastElementChild;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wa-quick';
+    btn.textContent = label;
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      bubble('out', label, true);
+      onPick();
+    });
+    // Joined to the bottom of the last message, like WhatsApp's reply buttons.
+    if (last && last.classList.contains('wa-msg')) {
+      var card = document.createElement('div');
+      card.className = 'wa-card';
+      last.parentNode.insertBefore(card, last);
+      card.appendChild(last);
+      card.appendChild(btn);
+    } else {
+      log.appendChild(btn);
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+  function restart() {
+    sent = false;
+    fixes++;
+    if (fixes >= MAX_FIXES) {
+      // Keep the last name they gave; only the contact changes to email.
+      reply('אין בעיה 😊 אולי במקום הודעת וואטסאפ, תשלח לי את המייל שלך?', function () { lock(false); askFor('email'); });
+      return;
+    }
+    name = '';
+    reply('אין בעיה, זה קורה לכולם 😊', function () {
+      reply('אז איך קוראים לך?', function () { lock(false); askFor('name'); });
+    });
+  }
+})();
+
+// In-page links (navbar, buttons) glide to their section instead of jumping.
+(function () {
+  'use strict';
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
   });
 })();

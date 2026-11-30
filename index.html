@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400..800&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="v6.css" />
 </head>
 <body>
 <div class="page">
@@ -19,127 +22,41 @@
   <div class="xr">
     <div class="wrap"><header class="site-h">
       <a class="logo" href="#top" aria-label="Flowtika - לראש הדף"><span class="mark"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="ftgHeader" x1="12" y1="86" x2="86" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5bb3a8"/><stop offset=".55" stop-color="#7ee8c6"/><stop offset="1" stop-color="#bff5e3"/></linearGradient></defs><g stroke="url(#ftgHeader)" stroke-linecap="round"><circle cx="30" cy="42" r="15" stroke-width="7"/><circle cx="62" cy="72" r="14" stroke-width="6.5"/><circle class="node3" cx="80" cy="26" r="8" stroke-width="4.5"/><line x1="41" y1="52.3" x2="51.8" y2="62.4" stroke-width="7"/><line class="flowline" x1="44.3" y1="37.4" x2="72.4" y2="28.4" stroke-width="5"/></g></svg></span>Flowtika</a>
-      <nav class="nav" aria-label="ניווט ראשי"><a href="#problem">הבעיה</a><a href="#approach">השיטה</a><a href="#offer">בדיקת רנטגן</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות ותשובות</a></nav>
+      <nav class="nav" aria-label="ניווט ראשי"><a href="#approach">השיטה</a><a href="#cases">לקוחות</a><a href="#build">מה בונים</a><a href="#offer">בדיקת רנטגן</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות ותשובות</a></nav>
       <a class="btn" href="#contact">לתיאום בדיקה</a>
     </header></div>
     <div class="wrap xr-hero">
       <div class="enter">
-        <p class="kicker" style="color:var(--mint)">שיפור ההמרה מפנייה לעסקה</p>
-        <h1 class="h1">100 פניות נכנסו.<br>12 נסגרו.<br><span>לאן נעלמו ה־88?</span></h1>
-        <p class="lead">כל מחלקה מדווחת על מדדים טובים, ובכל זאת העסקאות לא מגיעות. בדרך מהפנייה לעסקה יש נקודה אחת שמגבילה את התוצאה יותר מכל השאר, ושום מדד לא מצביע עליה. Flowtika מוצאת אותה, מתקנת אותה ומודדת את ההשפעה.</p>
+        <h1 class="h1">אנחנו מוצאים איפה הפניות שלכם נעצרות בדרך לעסקה, <span>ומתקנים את זה.</span></h1>
+        <p class="lead">יותר עסקאות מהפניות שאתם כבר משלמים עליהן, בלי להגדיל את תקציב הפרסום ובלי להחליף מערכות.</p>
+        <ul class="does">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>מתחברים לצורת העבודה שלכם.</b> לכלים, לצוות ולתהליך שכבר קיימים אצלכם.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>שקיפות מלאה על התהליך.</b> רואים כל פנייה, איפה היא עומדת ומי מטפל בה.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>יוזמים את השיפור הבא.</b> מתוך מה שכבר עובד אצל עסקים בתחום שלכם.</span></li>
+        </ul>
         <div class="cta-row">
           <a class="btn" href="#contact">לתיאום בדיקת רנטגן <svg class="ico arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-          <a class="link" href="#meter">בדקו את רמת הדליפה שלכם <svg class="ico arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <a class="link" href="#cases">לראות מה עשינו ללקוחות <svg class="ico arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         </div>
-        <p class="trust"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בלי להחליף מערכות</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ההחלטה אם להמשיך נשארת אצלכם</span></p>
       </div>
-      <figure class="scan" aria-label="דוגמה: סריקת 100 פניות. 26 נעצרו בין שיחה לפגישה, 12 נסגרו">
-        <div class="scan-h"><b>סריקת 100 פניות</b><span class="live">דוגמה</span></div>
-        <div class="dots" data-dots><i class="beam"></i></div>
-        <div class="readout">
-          <div><b>62</b><span>נשרו בשלבים אחרים של המשפך</span></div>
-          <div class="stuck"><b>26</b><span>נעצרו בין שיחה לפגישה</span></div>
-          <div class="won"><b>12</b><span>הפכו לעסקה</span></div>
-        </div>
-        <figcaption class="scan-f">בדוגמה, כל נקודה היא פנייה. בבדיקה אנחנו עוקבים אחרי כל פנייה שלכם, מהכניסה ועד התוצאה.</figcaption>
+      <figure class="proof" aria-label="תוצאות מלקוחות">
+        <figcaption class="proof-h">מה השתנה אצל לקוחות</figcaption>
+        <a class="proof-row" href="#case-patron"><b><i class="was">22%</i> ← 53%</b><span>שיעור מענה לשיחה ראשונה<small>מוקד מכירות של מכשור אסתטיקה</small></span></a>
+        <a class="proof-row" href="#case-zisman"><b dir="ltr">+73%</b><span>נרשמי וובינר שהגיעו לשיחת ייעוץ<small>מרכז הכשרה עסקי</small></span></a>
+        <a class="proof-row" href="#case-feldman"><b dir="ltr">91%</b><span>מההודעות השגרתיות נענות בלי שאדם נוגע בהן<small>רשת גלידות</small></span></a>
       </figure>
     </div>
   </div>
-
-  <!-- ============ EVERY LINK LOOKS FINE ============ -->
-  <section class="sec" id="problem">
-    <div class="wrap greens">
-      <div>
-        <p class="kicker rv">מכירים את זה?</p>
-        <h2 class="h2 rv">כולם עושים את העבודה. העסקאות עדיין לא מגיעות.</h2>
-        <p class="rv">כל מחלקה מסתכלת על המדדים שלה, והם טובים. אף אחד לא עוקב אחרי הדרך המלאה של פנייה, מהרגע שהיא נכנסת ועד שהיא נסגרת, ושם נמצאת הבעיה. אנחנו לא מחפשים אשמים. אנחנו מאתרים את הנקודה שבה הפניות נעצרות, ומטפלים בה.</p>
-        <p class="pull rv">מה באמת מונע מיותר פניות להפוך לעסקאות?</p>
-      </div>
-      <div class="scorecard rv" role="table" aria-label="כרטיס מצב המחלקות">
-        <div class="row" role="row"><b role="cell">שיווק</b><span role="cell">״העלות לפנייה יורדת. הבעיה לא אצלנו.״</span><span class="ok" role="cell" aria-label="תקין"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-        <div class="row" role="row"><b role="cell">מכירות</b><span role="cell">״עונים מהר ועושים Follow-up. הבעיה לא אצלנו.״</span><span class="ok" role="cell" aria-label="תקין"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-        <div class="row" role="row"><b role="cell">מערכות</b><span role="cell">״הכול מתועד ב־CRM. הבעיה לא אצלנו.״</span><span class="ok" role="cell" aria-label="תקין"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-        <div class="row total" role="row"><b role="cell">עסקאות</b><span role="cell">פחות עסקאות מהצפוי, ואף אחד לא יודע להסביר למה</span><span class="x" role="cell" aria-label="לא תקין"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div>
-      </div>
-    </div>
-  </section>
 </div>
 
-<!-- ============ LEAK METER ============ -->
-<section class="sec meter" id="meter" aria-labelledby="meter-title">
-  <div class="wrap">
-    <header class="m-head">
-      <p class="kicker rv">מד הדליפה</p>
-      <h2 class="h2 rv" id="meter-title">כמה פניות נוזלות אצלכם? שלוש שאלות, עשר שניות.</h2>
-      <p class="lead rv">ענו בכנות, והמחוג יראה איפה התהליך שלכם עומד.</p>
-    </header>
-    <div class="m-grid">
-      <div class="m-panel rv" data-zone="0">
-        <svg class="m-dial" viewBox="0 0 440 240" aria-hidden="true" focusable="false">
-          <path class="m-face" d="M10 220A210 210 0 0 1 430 220V236H10Z"/>
-          <path class="m-band m-z1" d="M80 220A140 140 0 0 1 106.7 137.7"/>
-          <path class="m-band m-z2" d="M106.7 137.7A140 140 0 0 1 241.9 81.7"/>
-          <path class="m-band m-z3" d="M241.9 81.7A140 140 0 0 1 360 220"/>
-          <g class="m-ticks"></g>
-          <text class="m-lbl" x="128" y="194">מטופל</text>
-          <text class="m-lbl" x="186" y="132">מתקרר</text>
-          <text class="m-lbl" x="298" y="162">נוזל</text>
-          <g class="m-needle">
-            <path d="M212 220L220 70L228 220Z" fill="#13232b"/>
-            <path d="M216.6 114L220 70L223.4 114Z" fill="#e07a2e"/>
-            <circle cx="220" cy="220" r="17" fill="#13232b"/>
-            <circle cx="220" cy="220" r="6" fill="#e07a2e"/>
-          </g>
-        </svg>
-        <div class="m-read">
-          <div><span class="m-read-l">רמת דליפה</span><span class="m-zone">ממתין לתשובות</span></div>
-          <span class="m-odo" dir="ltr" aria-hidden="true"><span class="m-win"><span class="m-col"></span></span><span class="m-win"><span class="m-col"></span></span><span class="m-win"><span class="m-col"></span></span><span class="m-of">/100</span></span>
-        </div>
-      </div>
-      <div class="m-qs">
-<fieldset class="m-q rv"><legend><span class="m-qn">01</span><span>כמה זמן עובר עד שמישהו חוזר לפנייה חדשה?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq1" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>תוך 5 דקות</span></label><label class="m-opt"><input type="radio" name="mq1" value="18"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>באותו יום</span></label><label class="m-opt"><input type="radio" name="mq1" value="34"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>מחר או יותר</span></label></div></fieldset>
-<fieldset class="m-q rv"><legend><span class="m-qn">02</span><span>כמה פעמים חוזרים לפנייה שלא ענתה?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq2" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>3 פעמים ויותר</span></label><label class="m-opt"><input type="radio" name="mq2" value="16"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>פעם או פעמיים</span></label><label class="m-opt"><input type="radio" name="mq2" value="33"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>בדרך כלל לא</span></label></div></fieldset>
-<fieldset class="m-q rv"><legend><span class="m-qn">03</span><span>מה קורה עם ״תחזרו אליי בעוד חצי שנה״?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq3" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>נרשם, עם תזכורת ואחראי</span></label><label class="m-opt"><input type="radio" name="mq3" value="16"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>תלוי מי ענה</span></label><label class="m-opt"><input type="radio" name="mq3" value="33"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>זה נעלם</span></label></div></fieldset>
-        <div class="m-out rv">
-          <p class="m-result" aria-hidden="true">ענו על שלוש השאלות, והמחוג יראה איפה התהליך עומד.</p>
-          <p class="sr-only" id="m-live" aria-live="polite"></p>
-          <p class="m-note">זו לא מדידה, זו הערכה לפי שלוש תשובות. את התמונה האמיתית מקבלים בבדיקת הרנטגן.</p>
-          <div class="m-act">
-            <p class="m-hint">אחרי שלוש התשובות יופיע כאן הצעד הבא.</p>
-            <a class="btn m-cta" href="#contact">לבדוק את זה באמת בבדיקת רנטגן <svg class="ico arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ METRIC VS QUESTION: the dashboard and the notes it doesn't show ============ -->
-<section class="sec" id="answers" style="background:var(--soft)">
-  <div class="wrap">
-      <p class="kicker rv">המדד מול השאלה</p>
-      <h2 class="h2 rv">הדשבורד שלכם ירוק. אלה השאלות שהוא לא עונה עליהן.</h2>
-      <div class="dash rv" aria-label="דוגמה לדשבורד">
-        <div class="dash-bar"><b>דשבורד חודשי</b><span>דוגמה</span><span class="dots3"><i></i><i></i><i></i></span></div>
-        <div class="tiles">
-          <div class="tile"><small>עלות לפנייה</small><div class="val"><b>₪38</b><span>12%-</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,6 30,10 55,14 80,20 100,24 118,28"/></svg><div class="note" style="--i:0">ומה העלות לעסקה סגורה?</div></div>
-          <div class="tile"><small>פניות שסוננו כלא רלוונטיות</small><div class="val"><b>41%</b><span>סונן</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,28 30,25 55,20 80,15 100,11 118,6"/></svg><div class="note" style="--i:1">הן לא התאימו, או שלא חזרו אליהן בזמן?</div></div>
-          <div class="tile"><small>שיחות יוצאות</small><div class="val"><b>1,240</b><span>18%+</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,28 30,24 55,25 80,15 100,12 118,6"/></svg><div class="note" style="--i:2">והאם הן הובילו ליותר פגישות?</div></div>
-          <div class="tile"><small>פגישות שנקבעו</small><div class="val"><b>86</b><span>9%+</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,27 30,26 55,19 80,17 100,10 118,8"/></svg><div class="note" style="--i:3">וכמה מהן באמת התקיימו?</div></div>
-          <div class="tile"><small>Follow-ups שבוצעו</small><div class="val"><b>2,310</b><span>22%+</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,29 30,22 55,19 80,13 100,9 118,5"/></svg><div class="note" style="--i:4">ובאיזה שלב המתעניין מאבד עניין?</div></div>
-          <div class="tile"><small>אחוז המרה</small><div class="val"><b>12%</b><span>2+ נק׳</span></div><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="2,22 30,25 55,19 80,16 100,10 118,8"/></svg><div class="note" style="--i:5">זה השינוי שלנו, או עונתיות ומזל?</div></div>
-        </div>
-      </div>
-      <p class="lg-foot rv"><b>דשבורד עונה על ״מה קרה״. הוא לא עונה על ״למה העסקאות לא נסגרות״.</b> וכשאין תשובה, מקבלים החלטות לפי המדד היחיד שזמין, כמו עלות לפנייה: מחליפים קמפיינר, משנים תסריט, מטמיעים מערכת חדשה, בלי לדעת אם השינוי באמת עבד או שהתוצאה הושפעה מעונתיות או ממזל.</p>
-  </div>
-</section>
+<!-- ============ LOGOS: clients (real logo files to drop into each slot) ============ -->
 
 <!-- ============ THE METHOD: three rounds, each revealing the next ============ -->
 <section class="sec" id="approach">
   <div class="wrap">
     <p class="kicker rv">השיטה</p>
     <h2 class="h2 rv" style="max-width:820px">בכל רגע יש צוואר בקבוק אחד. משחררים אותו, ונחשף הבא.</h2>
-    <p class="lead rv" style="max-width:720px;margin-top:18px">חלק מהבעיות בלתי נראות עד שהבעיה שלפניהן נפתרת. כשפניות מחכות שעות למענה, אי אפשר לדעת שה־Follow-up חלש. לכן לא מתקנים הכול בבת אחת: מתקנים מוקד אחד, מודדים, ורק אז עוברים לבא.</p>
+    <p class="lead rv" style="max-width:720px;margin-top:18px">אי אפשר לתקן הכול בבת אחת, וגם אין טעם לנסות. כל עוד פניות מחכות שעות למענה, לא תדעו שה־Follow-up חלש, כי אף ליד לא מגיע אליו. לכן עובדים במחזורים: מאתרים את הבעיה שמעכבת את העסקאות עכשיו, פותרים אותה, מודדים, ומשם עוברים לבאה בתור.</p>
 
     <div class="rounds">
       <article class="round rv">
@@ -196,6 +113,338 @@
       <p><b>למה לא לתקן הכול בבת אחת?</b> כי לא רואים הכול בבת אחת. בעיית ה־Follow-up הוסתרה מאחורי זמן המענה, ובעיית הקהל מאחורי ה־Follow-up. כל בעיה שנפתרת חושפת את הבאה, ולכן המאמץ מופנה תמיד למקום שמשפיע הכי הרבה על התוצאה.</p>
     </div>
     <p class="illus">הסבבים והגרפים הם דוגמה להמחשה. אצלכם המוקדים והסדר עשויים להיות אחרים, ובשביל זה עושים בדיקה.</p>
+  </div>
+</section>
+
+<!-- ============ CASES: real clients, one result each, details on demand ============ -->
+<section class="sec cases" id="cases">
+  <div class="wrap">
+    <p class="kicker rv">מה עשינו ללקוחות</p>
+    <h2 class="h2 rv">עסקים שונים, נקודות עצירה שונות</h2>
+  </div>
+  <div class="carousel rv" tabindex="0" aria-label="סיפורי לקוחות. אפשר לגלול הצידה">
+    <div class="car-track">
+      <article class="case" id="case-patron">
+        <span class="case-logo"><img src="logos/patron.png" alt="Patron Lasers"></span>
+        <p class="case-who"><b><a class="case-link" href="https://patronlasers.co.il/" target="_blank" rel="noopener">פטרון לייזר</a></b> · מכשור אסתטיקה</p>
+        <p class="case-big">22% ← 53%</p>
+        <p class="case-bigl">שיעור מענה לשיחה ראשונה</p>
+        <p class="case-one">רוב הלידים לא ענו לטלפון. היום ליד שלא ענה שלוש פעמים מקבל וואטסאפ אישי, וכל חיוג נשמר בכרטיס.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>רק 22% מהלידים ענו לשיחה הראשונה, ורק כ־10% מהשיחות הפכו לפגישה. הנציגים חייגו עשרות פעמים ביום בשביל כמה שיחות טובות.</p>
+          <h4>מה שינינו</h4><p>כל ליד מהקמפיינים מגיע לנציג בעצמו, כל חיוג נשמר בכרטיס, וליד שלא ענה שלוש פעמים מקבל הודעת וואטסאפ אישית. פגישה נקבעת ישירות מהכרטיס.</p>
+          <ul><li><b>10% ← 26%</b>משיחה לפגישה</li><li><b>10%</b>מהפגישות נקבעו בזכות הוואטסאפ</li></ul>
+        </details>
+      </article>
+      <article class="case" id="case-zisman">
+        <span class="case-logo"><img class="inv" src="logos/zisman.png" alt="ספיר זיסמן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.sapzis.co.il/" target="_blank" rel="noopener">ספיר זיסמן</a></b> · מרכז הכשרה עסקי</p>
+        <p class="case-big" dir="ltr">+73%</p>
+        <p class="case-bigl">נרשמי וובינר שהגיעו לשיחת ייעוץ</p>
+        <p class="case-one">כולם קיבלו את אותן הודעות. היום כל נרשם מקבל מסרים לפי מה שעשה, והנציג רואה מי באמת חם.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>כל הנרשמים קיבלו את אותן הודעות. רבים לא הגיעו לוובינר, או הגיעו, שמעו את ההצעה ולא חזרו, והנציגים לא ידעו מי באמת חם.</p>
+          <h4>מה שינינו</h4><p>מסלול מסרים לפי מה שכל נרשם עשה: לא הצטרף, לא הגיע, נכח 20 דקות, שמע ולא נרשם. ליד שמתקדם בצפייה עולה לראש הרשימה של הנציג.</p>
+          <ul><li><b>22% ← 37%</b>הגעה לוובינר</li><li><b>76</b>נרשמים בחודש ממי שלא נרשם בוובינר</li></ul>
+        </details>
+      </article>
+      <article class="case" id="case-feldman">
+        <span class="case-logo"><img src="logos/feldman.png" alt="גלידות פלדמן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://fld.co.il/" target="_blank" rel="noopener">גלידות פלדמן</a></b> · רשת גלידות</p>
+        <p class="case-big">64 ← 173</p>
+        <p class="case-bigl">פניות עסקיות בחודש שהגיעו ליעדן</p>
+        <p class="case-one">הפניות העסקיות טבעו בשאלות על ארטיק. היום שאלה שגרתית נענית מיד, והודעה חשובה עוברת לאדם הנכון.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>המוקדים קרסו תחת שאלות של לקוחות על ארטיק. כל הודעה נענתה ביד, כל סניף נוהל בנפרד, ופניות עסקיות התפספסו בתוך הגל.</p>
+          <h4>מה שינינו</h4><p>ריכזנו את כל הסניפים במקום אחד. כל פנייה עוברת סינון: שאלה שגרתית מקבלת מענה ראשוני מיד, והודעה חשובה עוברת לאדם הנכון.</p>
+          <ul><li><b>91%</b>מההודעות נענות בלי מגע אדם</li><li><b>15 דק׳</b>זמן מענה לפנייה עסקית</li></ul>
+        </details>
+      </article>
+      <article class="case" id="case-gideon">
+        <span class="case-logo"><img src="logos/gideon.svg" alt="The Sword of Gideon"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.theswordofgideon.org/" target="_blank" rel="noopener">חרב גדעון</a></b> · עמותת הסברה ישראלית</p>
+        <p class="case-big">14</p>
+        <p class="case-bigl">מדינות, עם צוותים שעובדים כמו צוות אחד</p>
+        <p class="case-one">צוותים שעובדים במדינות ובשפות שונות קיבלו מקום אחד שבו רואים מי עושה מה, אילו משאבים זמינים ומה תקוע.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>משימות ומשאבים התפזרו בין צוותים שעובדים במדינות ובשפות שונות, ולא תמיד היה ברור מי אחראי על מה.</p>
+          <h4>מה שינינו</h4><p>מקום אחד לחלוקת משימות בין הצוותים, עם אחראי לכל משימה ותמונה של המשאבים שזמינים לכל צוות.</p>
+        </details>
+      </article>
+      <article class="case" id="case-khul">
+        <span class="case-logo"><img src="logos/hul.png" alt="חו״ל זה כאן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.instagram.com/alona.lazarovich/" target="_blank" rel="noopener">חו״ל זה כאן</a></b> · האינסטגרם של אלונה לזרוביץ</p>
+        <p class="case-big"><span dir="ltr">1M</span></p>
+        <p class="case-bigl">חשיפות בחודש, וכל פנייה נאספת</p>
+        <p class="case-one">חיברנו מענה ואיסוף פניות לחשבון האינסטגרם, כדי שבתוך מיליון חשיפות בחודש אף פנייה לא תלך לאיבוד.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>החשבון מייצר כמיליון חשיפות בחודש, והפניות שמגיעות מהן מתפזרות בין הודעות ותגובות.</p>
+          <h4>מה שינינו</h4><p>חיברנו לחשבון מענה ואיסוף פניות, כך שכל פנייה נאספת למקום אחד ומקבלת תשובה.</p>
+        </details>
+      </article>
+      <article class="case" id="case-riki">
+        <span class="case-logo"><img src="logos/riki.png" alt="ריקי ישי משרד עורכי דין"></span>
+        <p class="case-who"><b><a class="case-link" href="https://yplaw.co.il/" target="_blank" rel="noopener">משרד עו״ד ריקי ישי</a></b> · משרד עורכי דין</p>
+        <p class="case-big">35%</p>
+        <p class="case-bigl">פחות התעסקות עם גבייה</p>
+        <p class="case-one">הלקוחות מקבלים תזכורת ודרך תשלום נוחה, בזמן שמתאים להם ובהתאם לאופי השירות שהם מקבלים מהמשרד.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>המשרד השקיע זמן רב במרדף אחרי תשלומים מלקוחות.</p>
+          <h4>מה שינינו</h4><p>פנייה יזומה ללקוחות, הנגשת דרכי התשלום ותזכורת לשלם בצורה ובזמן שנוחים להם, לפי אופי השירות שהם מקבלים.</p>
+        </details>
+      </article>
+      <article class="case" id="case-yoni">
+        <span class="case-logo"><img class="inv" src="logos/yoni.png" alt="מרכז כהן-אידוב"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.cohenidov.com/" target="_blank" rel="noopener">מרכז יוני כהן אידוב</a></b> · רטוריקה והרצאות</p>
+        <p class="case-big"><span dir="ltr">+122%</span></p>
+        <p class="case-bigl">יותר משתתפים הגיעו לכנסים</p>
+        <p class="case-one">הפכנו את הדרך מההרשמה ועד הכנס לחוויית פרמיום, עם משפך מסרים ותשלום שמניע את מי שנרשם להגיע בפועל.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>חלק גדול מהנרשמים לכנסים לא הגיעו בפועל. בין ההרשמה לכנס עבר זמן בלי שום קשר איתם, ההרשמה לא יצרה מחויבות, והחוויה של הכנס התחילה רק כשהם נכנסו לאולם.</p>
+          <h4>מה שינינו</h4><p>הפכנו את התקופה שבין ההרשמה לכנס לחלק מהחוויה. כל נרשם מקבל אישור שמרגיש כמו הזמנה לאירוע סגור, הצצה למה שמחכה לו בכנס, ותזכורות בזמנים הנכונים. תשלום מראש הפך הרשמה למחויבות, ומי שעוד לא אישר הגעה מקבל פנייה אישית. כך המשתתפים מגיעים לכנס כבר מחוממים, ומרגישים שהוא נבנה בשבילם.</p>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img src="logos/patron.png" alt="Patron Lasers"></span>
+        <p class="case-who"><b><a class="case-link" href="https://patronlasers.co.il/" target="_blank" rel="noopener">פטרון לייזר</a></b> · מכשור אסתטיקה</p>
+        <p class="case-big">22% ← 53%</p>
+        <p class="case-bigl">שיעור מענה לשיחה ראשונה</p>
+        <p class="case-one">רוב הלידים לא ענו לטלפון. היום ליד שלא ענה שלוש פעמים מקבל וואטסאפ אישי, וכל חיוג נשמר בכרטיס.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>רק 22% מהלידים ענו לשיחה הראשונה, ורק כ־10% מהשיחות הפכו לפגישה. הנציגים חייגו עשרות פעמים ביום בשביל כמה שיחות טובות.</p>
+          <h4>מה שינינו</h4><p>כל ליד מהקמפיינים מגיע לנציג בעצמו, כל חיוג נשמר בכרטיס, וליד שלא ענה שלוש פעמים מקבל הודעת וואטסאפ אישית. פגישה נקבעת ישירות מהכרטיס.</p>
+          <ul><li><b>10% ← 26%</b>משיחה לפגישה</li><li><b>10%</b>מהפגישות נקבעו בזכות הוואטסאפ</li></ul>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img class="inv" src="logos/zisman.png" alt="ספיר זיסמן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.sapzis.co.il/" target="_blank" rel="noopener">ספיר זיסמן</a></b> · מרכז הכשרה עסקי</p>
+        <p class="case-big" dir="ltr">+73%</p>
+        <p class="case-bigl">נרשמי וובינר שהגיעו לשיחת ייעוץ</p>
+        <p class="case-one">כולם קיבלו את אותן הודעות. היום כל נרשם מקבל מסרים לפי מה שעשה, והנציג רואה מי באמת חם.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>כל הנרשמים קיבלו את אותן הודעות. רבים לא הגיעו לוובינר, או הגיעו, שמעו את ההצעה ולא חזרו, והנציגים לא ידעו מי באמת חם.</p>
+          <h4>מה שינינו</h4><p>מסלול מסרים לפי מה שכל נרשם עשה: לא הצטרף, לא הגיע, נכח 20 דקות, שמע ולא נרשם. ליד שמתקדם בצפייה עולה לראש הרשימה של הנציג.</p>
+          <ul><li><b>22% ← 37%</b>הגעה לוובינר</li><li><b>76</b>נרשמים בחודש ממי שלא נרשם בוובינר</li></ul>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img src="logos/feldman.png" alt="גלידות פלדמן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://fld.co.il/" target="_blank" rel="noopener">גלידות פלדמן</a></b> · רשת גלידות</p>
+        <p class="case-big">64 ← 173</p>
+        <p class="case-bigl">פניות עסקיות בחודש שהגיעו ליעדן</p>
+        <p class="case-one">הפניות העסקיות טבעו בשאלות על ארטיק. היום שאלה שגרתית נענית מיד, והודעה חשובה עוברת לאדם הנכון.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>המוקדים קרסו תחת שאלות של לקוחות על ארטיק. כל הודעה נענתה ביד, כל סניף נוהל בנפרד, ופניות עסקיות התפספסו בתוך הגל.</p>
+          <h4>מה שינינו</h4><p>ריכזנו את כל הסניפים במקום אחד. כל פנייה עוברת סינון: שאלה שגרתית מקבלת מענה ראשוני מיד, והודעה חשובה עוברת לאדם הנכון.</p>
+          <ul><li><b>91%</b>מההודעות נענות בלי מגע אדם</li><li><b>15 דק׳</b>זמן מענה לפנייה עסקית</li></ul>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img src="logos/gideon.svg" alt="The Sword of Gideon"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.theswordofgideon.org/" target="_blank" rel="noopener">חרב גדעון</a></b> · עמותת הסברה ישראלית</p>
+        <p class="case-big">14</p>
+        <p class="case-bigl">מדינות, עם צוותים שעובדים כמו צוות אחד</p>
+        <p class="case-one">צוותים שעובדים במדינות ובשפות שונות קיבלו מקום אחד שבו רואים מי עושה מה, אילו משאבים זמינים ומה תקוע.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>משימות ומשאבים התפזרו בין צוותים שעובדים במדינות ובשפות שונות, ולא תמיד היה ברור מי אחראי על מה.</p>
+          <h4>מה שינינו</h4><p>מקום אחד לחלוקת משימות בין הצוותים, עם אחראי לכל משימה ותמונה של המשאבים שזמינים לכל צוות.</p>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img src="logos/hul.png" alt="חו״ל זה כאן"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.instagram.com/alona.lazarovich/" target="_blank" rel="noopener">חו״ל זה כאן</a></b> · האינסטגרם של אלונה לזרוביץ</p>
+        <p class="case-big"><span dir="ltr">1M</span></p>
+        <p class="case-bigl">חשיפות בחודש, וכל פנייה נאספת</p>
+        <p class="case-one">חיברנו מענה ואיסוף פניות לחשבון האינסטגרם, כדי שבתוך מיליון חשיפות בחודש אף פנייה לא תלך לאיבוד.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>החשבון מייצר כמיליון חשיפות בחודש, והפניות שמגיעות מהן מתפזרות בין הודעות ותגובות.</p>
+          <h4>מה שינינו</h4><p>חיברנו לחשבון מענה ואיסוף פניות, כך שכל פנייה נאספת למקום אחד ומקבלת תשובה.</p>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img src="logos/riki.png" alt="ריקי ישי משרד עורכי דין"></span>
+        <p class="case-who"><b><a class="case-link" href="https://yplaw.co.il/" target="_blank" rel="noopener">משרד עו״ד ריקי ישי</a></b> · משרד עורכי דין</p>
+        <p class="case-big">35%</p>
+        <p class="case-bigl">פחות התעסקות עם גבייה</p>
+        <p class="case-one">הלקוחות מקבלים תזכורת ודרך תשלום נוחה, בזמן שמתאים להם ובהתאם לאופי השירות שהם מקבלים מהמשרד.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>המשרד השקיע זמן רב במרדף אחרי תשלומים מלקוחות.</p>
+          <h4>מה שינינו</h4><p>פנייה יזומה ללקוחות, הנגשת דרכי התשלום ותזכורת לשלם בצורה ובזמן שנוחים להם, לפי אופי השירות שהם מקבלים.</p>
+        </details>
+      </article>
+      <article class="case" aria-hidden="true" inert>
+        <span class="case-logo"><img class="inv" src="logos/yoni.png" alt="מרכז כהן-אידוב"></span>
+        <p class="case-who"><b><a class="case-link" href="https://www.cohenidov.com/" target="_blank" rel="noopener">מרכז יוני כהן אידוב</a></b> · רטוריקה והרצאות</p>
+        <p class="case-big"><span dir="ltr">+122%</span></p>
+        <p class="case-bigl">יותר משתתפים הגיעו לכנסים</p>
+        <p class="case-one">הפכנו את הדרך מההרשמה ועד הכנס לחוויית פרמיום, עם משפך מסרים ותשלום שמניע את מי שנרשם להגיע בפועל.</p>
+        <details class="case-more">
+          <summary>איך עשינו את זה</summary>
+          <h4>מה מצאנו</h4><p>חלק גדול מהנרשמים לכנסים לא הגיעו בפועל. בין ההרשמה לכנס עבר זמן בלי שום קשר איתם, ההרשמה לא יצרה מחויבות, והחוויה של הכנס התחילה רק כשהם נכנסו לאולם.</p>
+          <h4>מה שינינו</h4><p>הפכנו את התקופה שבין ההרשמה לכנס לחלק מהחוויה. כל נרשם מקבל אישור שמרגיש כמו הזמנה לאירוע סגור, הצצה למה שמחכה לו בכנס, ותזכורות בזמנים הנכונים. תשלום מראש הפך הרשמה למחויבות, ומי שעוד לא אישר הגעה מקבל פנייה אישית. כך המשתתפים מגיעים לכנס כבר מחוממים, ומרגישים שהוא נבנה בשבילם.</p>
+        </details>
+      </article>
+    </div>
+  </div>
+  <div class="wrap"><p class="car-hint">העבירו את העכבר על כרטיס כדי לעצור.</p></div>
+</section>
+
+<!-- ============ LEAK METER ============ -->
+<section class="sec meter" id="meter" aria-labelledby="meter-title">
+  <div class="wrap">
+    <header class="m-head">
+      <p class="kicker rv">מד הדליפה</p>
+      <h2 class="h2 rv" id="meter-title">כמה פניות נוזלות אצלכם? שלוש שאלות, עשר שניות.</h2>
+      <p class="lead rv">ענו בכנות, והמחוג יראה איפה התהליך שלכם עומד.</p>
+    </header>
+    <div class="m-grid">
+      <div class="m-panel rv" data-zone="0">
+        <svg class="m-dial" viewBox="0 0 440 240" aria-hidden="true" focusable="false">
+          <path class="m-face" d="M10 220A210 210 0 0 1 430 220V236H10Z"/>
+          <path class="m-band m-z1" d="M80 220A140 140 0 0 1 106.7 137.7"/>
+          <path class="m-band m-z2" d="M106.7 137.7A140 140 0 0 1 241.9 81.7"/>
+          <path class="m-band m-z3" d="M241.9 81.7A140 140 0 0 1 360 220"/>
+          <g class="m-ticks"></g>
+          <text class="m-lbl" x="128" y="194">מטופל</text>
+          <text class="m-lbl" x="186" y="132">מתקרר</text>
+          <text class="m-lbl" x="298" y="162">נוזל</text>
+          <g class="m-needle">
+            <path d="M212 220L220 70L228 220Z" fill="#13232b"/>
+            <path d="M216.6 114L220 70L223.4 114Z" fill="#e07a2e"/>
+            <circle cx="220" cy="220" r="17" fill="#13232b"/>
+            <circle cx="220" cy="220" r="6" fill="#e07a2e"/>
+          </g>
+        </svg>
+        <div class="m-read">
+          <div><span class="m-read-l">רמת דליפה</span><span class="m-zone">ממתין לתשובות</span></div>
+          <span class="m-odo" dir="ltr" aria-hidden="true"><span class="m-win"><span class="m-col"></span></span><span class="m-win"><span class="m-col"></span></span><span class="m-win"><span class="m-col"></span></span><span class="m-of">/100</span></span>
+        </div>
+      </div>
+      <div class="m-qs">
+<fieldset class="m-q rv"><legend><span class="m-qn">01</span><span>כמה זמן עובר עד שמישהו חוזר לפנייה חדשה?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq1" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>תוך 5 דקות</span></label><label class="m-opt"><input type="radio" name="mq1" value="18"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>באותו יום</span></label><label class="m-opt"><input type="radio" name="mq1" value="34"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>מחר או יותר</span></label></div></fieldset>
+<fieldset class="m-q rv"><legend><span class="m-qn">02</span><span>כמה פעמים חוזרים לפנייה שלא ענתה?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq2" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>3 פעמים ויותר</span></label><label class="m-opt"><input type="radio" name="mq2" value="16"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>פעם או פעמיים</span></label><label class="m-opt"><input type="radio" name="mq2" value="33"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>בדרך כלל לא</span></label></div></fieldset>
+<fieldset class="m-q rv"><legend><span class="m-qn">03</span><span>מה קורה עם ״תחזרו אליי בעוד חצי שנה״?</span></legend><div class="m-opts"><label class="m-opt"><input type="radio" name="mq3" value="0"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>נרשם, עם תזכורת ואחראי</span></label><label class="m-opt"><input type="radio" name="mq3" value="16"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>תלוי מי ענה</span></label><label class="m-opt"><input type="radio" name="mq3" value="33"><span class="m-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>זה נעלם</span></label></div></fieldset>
+        <div class="m-out rv">
+          <p class="m-result" aria-hidden="true">ענו על שלוש השאלות, והמחוג יראה איפה התהליך עומד.</p>
+          <p class="sr-only" id="m-live" aria-live="polite"></p>
+          <p class="m-note">זו לא מדידה, זו הערכה לפי שלוש תשובות. את התמונה האמיתית מקבלים בבדיקת הרנטגן.</p>
+          <div class="m-act">
+            <p class="m-hint">אחרי שלוש התשובות יופיע כאן הצעד הבא.</p>
+            <a class="btn m-cta" href="#contact">לבדוק את זה באמת בבדיקת רנטגן <svg class="ico arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD: screens ============ -->
+<section class="sec screens" id="build" style="background:var(--soft)">
+  <div class="wrap">
+    <p class="kicker rv">מה אנחנו בונים בפועל</p>
+    <h2 class="h2 rv">ככה זה נראה אצל הצוות שלכם</h2>
+    <p class="lead rv">לא עוד מערכת. חיבורים בתוך הכלים שכבר יש לכם, שדואגים שאף פנייה לא תחכה ואף משימה לא תיפול בין הכיסאות.</p>
+    
+    <div class="shots shots-2 zz3">
+      <figure class="shot shot-wide rv">
+      <div class="pm" aria-hidden="true">
+        <aside class="pm-side">
+          <b class="pm-logo">ניהול נכסים</b>
+          <span>לוח בקרה</span><span>נכסים <i>48</i></span><span>דיירים <i>312</i></span><span class="on">קריאות שירות <i>23</i></span><span>תשלומים</span><span>ספקים</span><span>דוחות</span>
+        </aside>
+        <div class="pm-main">
+          <div class="pm-top"><b>קריאות תחזוקה פתוחות</b><span class="pm-search">חיפוש לפי נכס, דייר או ספק</span><span class="pm-new">+ קריאה חדשה</span></div>
+          <div class="pm-kpis">
+            <div><b>23</b><span>פתוחות</span></div>
+            <div class="warn"><b>4</b><span>חורגות מזמן הטיפול</span></div>
+            <div><b>7</b><span>מחכות לספק</span></div>
+            <div class="good"><b>3.8 שע׳</b><span>זמן מענה ממוצע השבוע</span></div>
+          </div>
+          <div class="pm-tbl">
+            <table>
+              <thead><tr><th>#</th><th>נכס</th><th>תקלה</th><th>נפתחה</th><th>אחראי</th><th>סטטוס</th></tr></thead>
+              <tbody>
+                <tr><td>1184</td><td>הרצל 42, דירה 7</td><td>נזילה מתחת לכיור במטבח</td><td>לפני 26 שע׳</td><td>שי (אינסטלטור)</td><td><span class="pill late">חורגת · 2 שע׳</span></td></tr>
+                <tr><td>1191</td><td>מגדלי הים, קומה 11</td><td>מעלית B תקועה בקומה 3</td><td>היום 08:12</td><td>מעליות אורן</td><td><span class="pill now">בטיפול</span></td></tr>
+                <tr><td>1193</td><td>ויצמן 18, דירה 2</td><td>מזגן בחדר שינה לא מקרר</td><td>היום 09:47</td><td>יוסי</td><td><span class="pill wait">ממתין לחלק</span></td></tr>
+                <tr><td>1196</td><td>הנרקיסים 5, לובי</td><td>תאורה בחדר מדרגות כבויה</td><td>היום 11:30</td><td>לא שויך</td><td><span class="pill new">חדשה</span></td></tr>
+                <tr><td>1197</td><td>בן יהודה 120, דירה 14</td><td>דוד שמש לא מחמם</td><td>היום 12:05</td><td>שי (אינסטלטור)</td><td><span class="pill now">תואם ביקור 16:00</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pm-foot">🔔 הדייר בהרצל 42 קיבל עדכון בוואטסאפ: "הטכנאי בדרך, יגיע עד 14:00"</p>
+        </div>
+      </div>
+      <figcaption><b>כל קריאה פתוחה במקום אחד, עם אחראי ושעון</b>הדייר מקבל עדכון בוואטסאפ בלי שמישהו מקליד, וקריאה שחורגת מזמן הטיפול קופצת למעלה.</figcaption>
+    </figure>
+      <figure class="shot rv">
+        <div class="phone" aria-hidden="true">
+          <div class="ph-head"><span class="ph-av">F</span><div><b>Flowtika · עוזר אישי</b><span>מחובר/ת</span></div></div>
+          <div class="ph-body">
+            <p class="sys">היום</p>
+            <p class="msg out">שלח לי את ההכנה לפגישה של 8:30<time>07:41 ✓✓</time></p>
+            <p class="msg in rep"><b>📋 פגישה 08:30 · יעל ודני כרמי</b><br>• הגיעו מהקמפיין בפייסבוק לפני 9 ימים, דיברתם פעמיים<br>• מחפשים 4 חדרים ברמת גן, עד 2.6 מיליון ₪<br>• חשוב להם: קרוב לגן של הבת, וחניה<br>• בשיחה האחרונה היססו בגלל המשכנתא<br>• ראו באתר את ביאליק 12 ואת הרא״ה 40<time>07:41</time></p>
+            <p class="msg in rep"><b>⏰ תזכורת:</b> הבטחת להביא להם השוואה של דירות שנמכרו ברחוב ביאליק.<br>רוצה שאכין לך אותה עכשיו?<time>07:41</time></p>
+            <p class="msg out">כן, תכין<time>07:42 ✓✓</time></p>
+            <p class="msg in"><span class="wa-file">📄 השוואת עסקאות · ביאליק.pdf</span>מוכן ✅ 6 דירות שנמכרו ברחוב השנה, ממוצע ₪31,400 למ״ר<time>07:44</time></p>
+          </div>
+          <div class="ph-input"><span class="pi-field">😊 <em>הודעה</em> 📎</span><span class="pi-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12z" fill="currentColor"/></svg></span></div>
+        </div>
+        <figcaption><b>ההכנה לפגישה מחכה בוואטסאפ</b>כל מה שידוע על הלקוח ומה סוכם איתו בפעם הקודמת. ואם הבטחתם להביא משהו, הוא מוכן לפני שיוצאים לפגישה.</figcaption>
+      </figure>
+      <figure class="shot rv">
+        <div class="rep dash" aria-hidden="true">
+          <div class="rep-h"><b>לוח המכירות · 22–28 בנובמבר</b><span class="dl">מתעדכן חי</span></div>
+          <div class="dk">
+            <div><small>עסקאות השבוע</small><b>13</b><em class="up">↑ 4 משבוע שעבר</em></div>
+            <div><small>עלות לעסקה</small><b>₪661</b><em class="up">↓ 18%</em></div>
+            <div class="hot"><small>מחכות לטיפול</small><b>33</b><em>23 מעל 24 שעות</em></div>
+          </div>
+          <div class="dfun"><span>פניות <b>214</b></span><i>45%</i><span>שיחה <b>97</b></span><i class="hot">42%</i><span class="hot">פגישה <b>41</b></span><i>32%</i><span class="win">עסקה <b>13</b></span></div>
+          <table>
+            <thead><tr><th>מקור</th><th>פניות</th><th>עסקאות</th><th>₪ לעסקה</th><th>מחכות</th></tr></thead>
+            <tbody>
+              <tr><td>פייסבוק</td><td>118</td><td>5</td><td class="bad">₪968</td><td class="bad">23</td></tr>
+              <tr><td>גוגל</td><td>56</td><td>5</td><td>₪750</td><td>6</td></tr>
+              <tr><td>אתר</td><td>28</td><td>2</td><td>—</td><td>3</td></tr>
+              <tr><td>הפניות</td><td>12</td><td>1</td><td>—</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p class="rep-note">💡 פייסבוק זול יותר לפנייה, אבל עסקה ממנו עולה 29% יותר מגוגל. 23 פניות שלו מחכות לחזרה כבר יותר מיום.</p>
+        </div>
+        <figcaption><b>לוח מכירות שמראה מה באמת מביא עסקאות</b>לא כמה פניות נכנסו, אלא כמה כל קמפיין עולה לכם לעסקה, ומה מחכה לטיפול עכשיו.</figcaption>
+      </figure>
+    </div>
+    <p class="shots-note">צילומי מסך להמחשה. השמות והפרטים שונו.</p>
+  </div>
+</section>
+
+<!-- ============ PAINS: where the money paid for each inquiry gets lost ============ -->
+<section class="sec pains" id="problem">
+  <div class="wrap">
+    <p class="kicker rv">מכירים את זה?</p>
+    <h2 class="h2 rv">כל פנייה כבר עלתה לכם כסף. ככה היא הולכת לאיבוד.</h2>
+    <div class="moments">
+      <article class="mo rv"><p class="mo-t">10:14 ← 15:30</p><h3>השאיר פרטים בבוקר. חזרו אליו אחר הצהריים.</h3><p>בינתיים הוא דיבר עם המתחרה שחזר אליו ראשון.</p></article>
+      <article class="mo rv"><p class="mo-t">2 שיחות שלא נענו</p><h3>לא ענה פעמיים, והכרטיס נסגר.</h3><p>אף אחד לא שלח לו הודעה. הוא עדיין מחפש, רק לא אצלכם.</p></article>
+      <article class="mo rv"><p class="mo-t">״תחזרו אליי אחרי החגים״</p><h3>ביקש שיחזרו אליו בעוד חודשיים.</h3><p>אין משימה, אין תאריך, אין אחראי. אחרי החגים הוא כבר קנה.</p></article>
+      <article class="mo rv"><p class="mo-t">״אני אחשוב על זה״</p><h3>היה בפגישה ויצא מתלבט.</h3><p>שבוע אחרי, אף אחד לא שאל אותו מה החליט.</p></article>
+    </div>
+    <p class="pull2 rv">ובדוחות? כל מחלקה רואה שאצלה הכול תקין. הפניות האלה נופלות בדרך שבין המחלקות.</p>
   </div>
 </section>
 
@@ -319,23 +568,21 @@
 <!-- ============ WHATSAPP WIDGET (switched off) ============
      Hidden until FEATURES.whatsapp is set to true at the top of script.js; the script then shows the
      button and wires it up. Nothing here needs changing. -->
-<button type="button" class="wa-fab" id="waOpen" data-feature="whatsapp" hidden aria-haspopup="dialog" aria-controls="waChat" aria-expanded="false" aria-label="השאירו פרטים ונחזור אליכם בוואטסאפ"><svg class="wa-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4 0 .8 0 1 .6l1.2 2.8c.1.3.1.6-.1.9l-.8 1c-.2.2-.2.5 0 .8a10 10 0 0 0 4.5 4c.3.1.6.1.8-.1l1-1.2c.2-.3.6-.4.9-.2l2.7 1.3c.4.2.5.5.5.9-.1 1.6-1.6 2.9-3.2 2.9-4.7-.3-9.8-5.4-10.1-10.1 0-1.6 1.2-3.1 2.8-3.2z" fill="currentColor"/></svg></button>
-<div class="wa-chat" id="waChat" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
+<button type="button" class="wa-fab" id="waOpen" dir="rtl" data-feature="whatsapp" hidden aria-haspopup="dialog" aria-controls="waChat" aria-expanded="false" aria-label="השאירו פרטים ונחזור אליכם בוואטסאפ"><svg class="wa-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4 0 .8 0 1 .6l1.2 2.8c.1.3.1.6-.1.9l-.8 1c-.2.2-.2.5 0 .8a10 10 0 0 0 4.5 4c.3.1.6.1.8-.1l1-1.2c.2-.3.6-.4.9-.2l2.7 1.3c.4.2.5.5.5.9-.1 1.6-1.6 2.9-3.2 2.9-4.7-.3-9.8-5.4-10.1-10.1 0-1.6 1.2-3.1 2.8-3.2z" fill="currentColor"/></svg></button>
+<div class="wa-chat" id="waChat" dir="rtl" lang="he" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
   <header class="wa-head">
     <span class="wa-avatar"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="#fff" stroke-linecap="round"><circle cx="30" cy="42" r="15" stroke-width="7"/><circle cx="62" cy="72" r="14" stroke-width="6.5"/><circle cx="80" cy="26" r="8" stroke-width="4.5"/><line x1="41" y1="52.3" x2="51.8" y2="62.4" stroke-width="7"/><line x1="44.3" y1="37.4" x2="72.4" y2="28.4" stroke-width="5" stroke-dasharray="4 6.5"/></g></svg></span>
     <div class="wa-who"><b id="waTitle">Flowtika</b><span>בדרך כלל עונים תוך כמה דקות</span></div>
     <button type="button" class="wa-close" id="waClose" aria-label="סגירת הצ׳אט"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </header>
   <div class="wa-body" id="waLog" aria-live="polite">
-    <p class="wa-msg in">היי 👋 השאירו שם וטלפון ונחזור אליכם בוואטסאפ<time>עכשיו</time></p>
+    <p class="wa-msg in">היי 😊 שנייה לפני שמדברים, רק איך קוראים לך?<time>עכשיו</time></p>
   </div>
   <form class="wa-form" id="waForm" novalidate>
     <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="wa-fields">
-      <label class="sr-only" for="wa-name">שם</label>
-      <input id="wa-name" name="name" autocomplete="name" placeholder="שם" required>
-      <label class="sr-only" for="wa-phone">טלפון</label>
-      <input id="wa-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="טלפון, למשל 050-1234567" required>
+      <label class="sr-only" for="wa-in" id="waInLabel">איך קוראים לך?</label>
+      <input id="wa-in" name="answer" autocomplete="name" placeholder="הקלידו הודעה" required>
     </div>
     <button type="submit" class="wa-send" id="waSend" aria-label="שליחה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4L21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></button>
   </form>

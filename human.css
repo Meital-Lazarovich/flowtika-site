@@ -1,0 +1,76 @@
+/* ============================================================
+   Flowtika - "less template" pass (16 Dec 2026).
+   Loaded last, after styles.css and v6.css. It strips the marks that make
+   the page read as AI-generated: glowing buttons, gradient backdrops,
+   glow blobs, lift-on-hover cards, heavy drop shadows, coloured top borders,
+   fade-up-on-scroll on every block, and a marquee carousel.
+   Delete this file (and its <link>) to go back to the previous look.
+   ============================================================ */
+
+:root {
+  --r: 12px; --r-sm: 8px;
+  --sh-1: none;
+  --sh-2: 0 1px 2px rgba(19,35,43,.06);
+  --mint: #9ed8c4;
+}
+
+/* ---- motion: content is just there, no fade-up on every block ---- */
+.rv, .enter > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* ---- buttons: flat, no glow, no lift ---- */
+.btn { border-radius: 8px; box-shadow: none; min-height: 50px; padding: 0 24px; }
+.btn:hover { transform: none; box-shadow: none; background: #174a45; }
+.btn:active { transform: none; }
+.btn:hover .arr, .link:hover .arr { transform: none; }
+.B .xr .btn { background: #f4efe6; color: var(--ink); box-shadow: none; }
+.B .xr .btn:hover { background: #fff; box-shadow: none; }
+.B .xr .link { color: #f4efe6; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---- hero: one flat colour instead of a radial gradient ---- */
+.B .xr { background: #13232b; }
+.B .xr .h1 span { color: var(--mint); display: block; }
+.B .xr-hero { padding-block: 40px 96px; }
+.hero-p { margin-top: 18px; max-width: 560px; color: rgba(255,255,255,.76); font-size: 18px; line-height: 1.65; }
+
+/* proof panel: plain table, no glow blob, no gradient bar, no pulsing dot */
+.proof { box-shadow: none; background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 6px 4px; }
+.proof::before, .proof::after, .proof-h::before { display: none; }
+.proof-h { color: rgba(255,255,255,.6); }
+.proof-row { border-radius: 0; }
+.proof-row:hover { background: transparent; }
+.proof-row:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.4); }
+.proof-row b { color: #fff; text-align: right; }
+.proof-row b .was { color: rgba(255,255,255,.55); }
+
+/* ---- cards: borders instead of floating shadows, no hover lift ---- */
+.round, .case, .qa details, .m-panel, .m-opt, .post-cta, .A .form-card { border-radius: 12px; box-shadow: none; }
+.round:hover, .tile:hover, .qa details:hover, .m-opt:hover { transform: none; box-shadow: none; }
+.A .form-card { border: 1px solid var(--line); }
+.m-panel { border-color: var(--line); }
+.m-opt:has(input:checked) { box-shadow: none; }
+.mf .hot i { box-shadow: none; }
+.reveal { border-radius: 8px; }
+.unlock { border-radius: 12px; grid-template-columns: 1fr; }
+.unlock .ico { display: none; }
+
+/* pain moments: no orange top bar */
+.mo { border-top: 0; border: 1px solid var(--line); background: #fff; border-radius: 12px; }
+
+/* mock screens: lighter frames */
+.crm, .phone, .rep, .pm { box-shadow: none; border-radius: 12px; }
+.report { box-shadow: none; transform: none; border-radius: 4px; }
+.report:hover { transform: none; }
+
+/* people: plain photo frame instead of a gradient ring with a glow */
+.pp .ph { background: var(--teal-deep); padding: 4px; box-shadow: none; }
+.pp:hover .ph, .pp.y:hover .node { transform: none; box-shadow: none; }
+.pp.y .node { box-shadow: none; }
+
+/* promises: plain list, no check icons */
+.promises b .ico { display: none; }
+.promises span { padding-inline-start: 0; }
+
+/* ---- cases: a row you scroll yourself instead of an endless marquee ---- */
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
+.car-track { animation: none !important; transform: none !important; padding-inline: max(24px, calc((100vw - 1200px) / 2 + 40px)); }
+.car-track .case { scroll-snap-align: start; }

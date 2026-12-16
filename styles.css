@@ -63,9 +63,10 @@ svg { display: block; }
 /* header */
 .site-h { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -.01em; direction: ltr; }
-.logo .mark { width: 36px; height: 36px; }
-.logo .mark .flowline { stroke-dasharray: 4 6.5; animation: flow 1.6s linear 0.4s 2; }
-.logo .mark .node3 { transform-origin: 80px 26px; animation: pop var(--dur-slow) var(--ease-out) 1.2s both; }
+.logo .wm { height: 30px; width: auto; display: block; }
+.logo .wm .ring { stroke: var(--teal); }
+.logo .wm .dot { fill: var(--amber); transform-box: fill-box; transform-origin: center; animation: pop var(--dur-slow) var(--ease-out) .6s both; }
+.xr .logo .wm .ring { stroke: var(--mint); }
 @keyframes flow { to { stroke-dashoffset: -21; } }
 @keyframes pop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
 .nav { display: flex; gap: 28px; font-weight: 600; font-size: 16px; color: var(--ink-2); }
@@ -75,7 +76,7 @@ svg { display: block; }
 .nav a:hover { color: var(--ink); } .nav a:hover::after { transform: scaleX(.7); }
 .site-h .btn { min-height: 44px; padding: 0 20px; font-size: 16px; }
 @container screen (max-width: 900px) { .nav { display: none; } }
-@container screen (max-width: 640px) { .site-h { padding-block: 18px; } .logo { font-size: 22px; } .logo .mark { width: 30px; height: 30px; } }
+@container screen (max-width: 640px) { .site-h { padding-block: 18px; } .logo .wm { height: 25px; } }
 
 .sec { padding-block: 104px; }
 @container screen (max-width: 640px) { .sec { padding-block: 64px; } }
@@ -121,7 +122,7 @@ svg { display: block; }
 .next li span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--teal-deep); font-weight: 800; font-size: 14px; }
 
 .foot { border-top: 1px solid var(--line); padding-block: 36px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
-.foot .logo { font-size: 20px; color: var(--ink); } .foot .logo .mark { width: 26px; height: 26px; }
+.foot .logo { font-size: 20px; color: var(--ink); } .foot .logo .wm { height: 22px; }
 .foot a:hover { color: var(--teal-deep); }
 
 /* check mark chip */

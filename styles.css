@@ -487,3 +487,30 @@ svg { display: block; }
 .legal a:not(.btn) { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
 .legal-en { font-family: var(--font); }
 @container screen (max-width: 640px) { .legal { padding-block: 36px 64px; } .legal .h1 { font-size: 34px; } .legal h2:not(.h1) { font-size: 21px; } }
+
+/* ---------- Article pages (/articles/<slug>/) ---------- */
+.post .post-kicker { color: var(--teal-deep); font-weight: 700; font-size: 15px; letter-spacing: .01em; }
+.post .h1 { margin-top: 10px; line-height: 1.15; }
+.post .post-lede { margin-top: 16px; font-size: 20px; line-height: 1.6; color: var(--muted); }
+.post-quote { margin-top: 44px; padding: 26px 28px; border-inline-start: 4px solid var(--amber); background: var(--amber-soft); border-radius: var(--r-sm); }
+.legal .post-quote p { margin: 0; color: var(--ink); font-size: 23px; line-height: 1.5; font-weight: 700; }
+.legal p.post-beat { color: var(--ink); font-size: 21px; font-weight: 800; line-height: 1.5; margin-top: 18px; }
+.post-timeline { margin-top: 32px; padding: 26px 28px; background: var(--tint); border-radius: var(--r); }
+.post-timeline figcaption { font-weight: 800; font-size: 18px; color: var(--teal-deep); }
+.post-timeline ol { list-style: none; margin-top: 16px; display: grid; gap: 14px; counter-reset: step; }
+.post-timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.post-timeline li:last-child { border-bottom: 0; padding-bottom: 0; }
+.legal .post-timeline li b { color: var(--teal-deep); font-size: 16px; }
+.legal .post-timeline li span { color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.legal .post-timeline > p { margin-top: 14px; color: var(--ink); font-weight: 700; }
+.post-end { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.post-cta { margin-top: 36px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh-1); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.legal .post-cta p { margin: 0; color: var(--ink); font-size: 18px; font-weight: 600; max-width: 460px; }
+.legal .post-cta .btn { color: #fff; text-decoration: none; }
+@container screen (max-width: 640px) {
+  .post .h1 { font-size: 34px; }
+  .post .post-lede { font-size: 18px; }
+  .legal .post-quote p { font-size: 20px; }
+  .post-timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .post-cta .btn { width: 100%; }
+}

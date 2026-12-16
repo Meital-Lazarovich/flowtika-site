@@ -514,3 +514,60 @@ svg { display: block; }
   .post-timeline li { grid-template-columns: 1fr; gap: 2px; }
   .post-cta .btn { width: 100%; }
 }
+
+/* Article visuals: CRM vs phone, calculator, WhatsApp chat */
+.viz-split { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.viz-split figcaption { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: 14px; text-align: center; }
+.legal .viz-label { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.crm-card { background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r-sm); box-shadow: var(--sh-1); padding: 18px; display: grid; gap: 12px; font-size: 15px; }
+.crm-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line-2); }
+.crm-row span { color: var(--muted); }
+.tag-red { align-self: center; background: #fde8e6; color: #b3261e; border-radius: 999px; padding: 2px 10px; font-size: 14px; }
+.crm-note { color: var(--ink-2); font-style: italic; }
+.viz-col { display: flex; flex-direction: column; min-width: 0; }
+.viz-col > .crm-card, .viz-col > .phone { flex: 1; }
+.phone { background: var(--night); color: #fff; border-radius: 26px; padding: 22px 18px; display: grid; gap: 16px; align-content: space-between; box-shadow: var(--sh-2); }
+.call-in { display: grid; gap: 4px; text-align: center; }
+.call-sub { font-size: 13px; opacity: .7; }
+.call-name { font-size: 22px; font-weight: 800; }
+.call-tag { justify-self: center; font-size: 13px; background: rgba(224,122,46,.22); color: #ffc79c; padding: 3px 10px; border-radius: 999px; }
+.think { background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 14px; font-size: 15px; font-weight: 600; position: relative; }
+.call-btns { display: flex; justify-content: space-around; }
+.call-btns span { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.b-no { background: #e5484d; } .b-yes { background: #30a46c; }
+
+.calc { margin-top: 26px; padding: 26px; background: var(--soft); border: 1px solid var(--line); border-radius: var(--r); }
+.legal .calc-title { margin: 0; font-weight: 800; color: var(--ink); font-size: 19px; }
+.calc-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.calc-grid label { min-width: 0; display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.calc-grid input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; border: 1px solid var(--line-2); border-radius: 10px; padding: 0 12px; background: #fff; font-size: 18px; font-weight: 700; }
+.calc-grid input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.calc-out { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; }
+.calc-out > div { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+.calc-num { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.calc-big { background: var(--teal-deep) !important; border-color: var(--teal-deep) !important; color: rgba(255,255,255,.85) !important; }
+.calc-big .calc-num { color: var(--mint); }
+.legal .calc-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+.wa { margin-top: 32px; }
+.wa figcaption { font-weight: 800; font-size: 18px; color: var(--teal-deep); margin-bottom: 14px; }
+.wa-phone { max-width: 420px; margin-inline: auto; border-radius: 28px; overflow: hidden; border: 8px solid var(--night); box-shadow: var(--sh-2); }
+.wa-top { background: #075e54; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.wa-top b { display: block; font-size: 16px; } .wa-top span { font-size: 12px; opacity: .8; }
+.wa-av { width: 36px; height: 36px; border-radius: 50%; background: var(--mint); color: var(--night); display: grid; place-items: center; font-weight: 800; }
+.wa-body { background: #efeae2; padding: 14px 12px 18px; display: grid; gap: 8px; }
+.wa-day { justify-self: center; background: #fff; color: #54656f; font-size: 12px; padding: 3px 10px; border-radius: 8px; box-shadow: 0 1px 1px rgba(0,0,0,.08); margin-top: 6px; }
+.wa-sys { justify-self: center; background: #fff7d6; color: #7a5c00; font-size: 13px; padding: 4px 12px; border-radius: 8px; }
+.wa-msg { max-width: 82%; padding: 8px 10px 18px; border-radius: 10px; font-size: 15px; line-height: 1.45; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.08); color: #111b21; }
+.wa-msg i { position: absolute; bottom: 3px; inset-inline-end: 8px; font-style: normal; font-size: 11px; color: #667781; }
+.wa-msg.out { justify-self: end; background: #d9fdd3; border-start-end-radius: 2px; }
+.wa-msg.in { justify-self: start; background: #fff; border-start-start-radius: 2px; }
+.legal .wa-cap { text-align: center; color: var(--ink); font-weight: 700; margin-top: 16px; }
+
+@container screen (max-width: 640px) {
+  .viz-split { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: 1fr 1fr; }
+  .calc-out { grid-template-columns: 1fr 1fr; }
+  .calc-big { grid-column: 1 / -1; }
+  .wa-phone { border-width: 6px; }
+}
